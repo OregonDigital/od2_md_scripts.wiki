@@ -18,7 +18,4 @@ as JSON
 }
 ```
 
-# headers config file
-
-# default config file
 
