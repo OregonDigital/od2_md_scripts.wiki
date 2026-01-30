@@ -1,3 +1,21 @@
+# Home
+1. [What is OD2 MD Scripts?](#what-is-od2-md-scripts)
+2. [Who Develops OD2 MD Scripts?](#who-develops-od2-md-scripts)
+
+
+
+
+
+
+
+## What is OD2 MD Scripts?
+Uploading content to <https://www.oregondigital.org> from the University of Oregon can be a time-consuming and labor-intensive process. To speed up and simplify the process, this script validates metadata for uploads, automatically fixes common issues, and checks work status after importing.
+
+## Who Develops OD2 MD Scripts?
+University of Oregon's Digital Library Services maintain the code.
+
+
+## (Deciding where to put below content)
 # od2_md_scripts documentation
 🚧 *this wiki is under construction* 🚧
 
