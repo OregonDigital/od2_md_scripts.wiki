@@ -44,7 +44,7 @@ fixes:
     pattern: '^(.*?)(?<!\.tif)$'
     replacement: '\1.tif'
 ```
-Warning: MAKE SURE THAT IF YOU USE REGEX_REPLACE TO APPEND TO THE END, YOUR PATTERN EXCLUDES VALID DATA. Otherwise, you could end up with too much appended (in the example above, it would be .tif.tif).
+Warning: MAKE SURE THAT IF YOU USE REGEX_REPLACE TO APPEND TO THE END, YOUR PATTERN EXCLUDES VALID DATA. Otherwise, you could end up with too much appended (in the example above, it would be .tif.tif if the pattern didn't exclude .tif endings specifically).
 
 ## Running Fixes
 Run terminal command
