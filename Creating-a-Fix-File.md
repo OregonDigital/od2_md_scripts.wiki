@@ -82,22 +82,32 @@ WARNING: you **must** exclude values from the pattern that you don't want to app
 
 Notice that we are specifically *excluding* values that already end in '.tif'. Imagine if half of the cells in the column ended in '.tif', and half didn't. If we applied the fix to every cell in the column, we would end up with a bunch of '.tif.tif' double extensions because it would append every time. So we use the negative look-ahead in Regex to make sure that we only include files that don't end in '.tif'. 
 
-Here's an example of a layout:
+Here's an example of a layout with real data and fixes from uo-athletics:
 ```yaml
-# hashtags followed by grey text are comments in yaml, these are just meant to be informative. They don't change the program
+# No need to specify the string when using enforce - it will read the correct value from uo-athletics.yaml, since it 
+# expects only one specific, unchanging value
 fixes:
-  # this is the format for one simple fix
-  - type: [method to use]
-    column: [which header to replace values under]
+  # fix institution having extra space at the end
+  - type: strip
+    column: institution
+  
+  # fix license being wrong type (usually nc instead of nc-nd)
+  - type: enforce_string
+    column: license
+  
+  # fix location using http over https
+  - type: regex_replace
+    column: location
+    # select the start of the geonames url
+    pattern: '^http://'
+    # replace http with https, keeping the rest of the url intact
+    replacement: 'https://'
 
-
-  # this is the format for another fix, which could require more information if it's a different method
-  - type: [another method (could be same or different)]
-    column: [another header (could be same or different)]
-    pattern: [only used with the regex_replace method, choosing what values to replace]
-    replacement: [only used with the regex_replace method, choosing what value to use as replacement]
-
-  ...
+    # fix file column missing file extension (append .tif to the end of the ID, which is what's almost always there instead)
+  - type: regex_replace
+    column: file
+    pattern: '^(.*?)(?<!\.tif)$'
+    replacement: '\1.tif'
 ```
 
 You can use these methods to fix most simple issues, and with some creativity they can do quite a lot. Anecdotally, for some of the more annoying uo-athletics fixes they've sped up fixing the metadata by ten times. But they can be a bit annoying to get right, so it's your choice to use this or not!
