@@ -4,23 +4,8 @@ To actually set it up,
 1. Create a file named "[headers config]-fixes.yaml" under od2_md_scripts/config. This file MUST be named exactly the same thing as your headers config file, with '-fixes' added before the .yaml extension, or the program won't detect it to use. 
 2. Add yaml fields with each fix you want
 
-Step 2 is actually somewhat complicated, so start with this template (you might want to copy and paste this into your fixes file):
-```yaml
-# hashtags followed by grey text are comments in yaml, these are just meant to be informative. They don't change the program
-fixes:
-  # this is the format for one simple fix
-  - type: [method to use]
-    column: [which header to replace values under]
+Step 2 is actually somewhat complicated, so it's broken down by each fix type below.
 
-
-  # this is the format for another fix, which could require more information if it's a different method
-  - type: [another method (could be same or different)]
-    column: [another header (could be same or different)]
-    pattern: [only used with the regex_replace method, choosing what values to replace]
-    replacement: [only used with the regex_replace method, choosing what value to use as replacement]
-
-  ...
-```
 
 There are **3 methods** (chosen by 'type: ' in the yaml) you can use to do auto-fixes. 
 
@@ -96,5 +81,23 @@ fixes:
 WARNING: you **must** exclude values from the pattern that you don't want to append to. '.tif' is excluded to prevent '.tif.tif' results.
 
 Notice that we are specifically *excluding* values that already end in '.tif'. Imagine if half of the cells in the column ended in '.tif', and half didn't. If we applied the fix to every cell in the column, we would end up with a bunch of '.tif.tif' double extensions because it would append every time. So we use the negative look-ahead in Regex to make sure that we only include files that don't end in '.tif'. 
+
+Here's an example of a layout:
+```yaml
+# hashtags followed by grey text are comments in yaml, these are just meant to be informative. They don't change the program
+fixes:
+  # this is the format for one simple fix
+  - type: [method to use]
+    column: [which header to replace values under]
+
+
+  # this is the format for another fix, which could require more information if it's a different method
+  - type: [another method (could be same or different)]
+    column: [another header (could be same or different)]
+    pattern: [only used with the regex_replace method, choosing what values to replace]
+    replacement: [only used with the regex_replace method, choosing what value to use as replacement]
+
+  ...
+```
 
 You can use these methods to fix most simple issues, and with some creativity they can do quite a lot. Anecdotally, for some of the more annoying uo-athletics fixes they've sped up fixing the metadata by ten times. But they can be a bit annoying to get right, so it's your choice to use this or not!
