@@ -15,4 +15,4 @@ Uploading content to <https://www.oregondigital.org> from the University of Oreg
 University of Oregon's Digital Library Services maintain the code.
 
 ## How do I get started?
-For the very basics of downloading the code to your computer (cloning the repo), check the README. For how to use the program itself, check [[Getting Started]].
+For the basics of setting up the program and using it, check the README. For detailed instructions on fix files, validation, etc. check the relevant wiki pages.
