@@ -1,1 +1,39 @@
 In progress
+
+There's 2 ways to check values under a header, and there's 2 special methods you may want to use. 
+
+*Checking values under a header:* 
+
+1. string
+
+A string check just lets you specify exactly what a value should be for every cell in a column (under a header). For example, if I know that the license for a particular collection will always be "http://creativecommons.org/licenses/by-nc-nd/4.0/", then I can write a check to make sure it's that. 
+
+Under the license header, I would write this:
+```yaml
+license:
+  - string: http://creativecommons.org/licenses/by-nc-nd/4.0/
+    which: all
+```
+The license is referring to the header I'm checking values for, the string shows what it should be, and the which specifies which values to apply it to (you can assume this will always be all).
+
+2. regex
+
+A regex check lets you check that values for a field that can change have an acceptable format. For example, the identifier might always start with "PH395_UP" followed by some characters. We can do a regex check to make sure the values fit that, even without knowing the specific values in a given identifier. It follows the same format, looking like:
+```yaml
+identifier:
+  - regex: ^PH395_UP\S*$
+    which: all
+```
+In this case, '\S*' is a regex part indicating there can be any number of non-whitespace characters at the end.
+
+To check what your regex is doing, you could test it on [regex101](https://regex101.com/). For a tutorial, you could check [regexone](https://www.regexone.com/).
+
+*Special methods:*
+
+1. check_filenames_assets
+
+Checking filenames and assets ensures that the filenames you have in your spreadsheet actually match the file names in the assets folder.
+
+3. identifier_file_match
+
+Checking the identifier and file for matches TODO
