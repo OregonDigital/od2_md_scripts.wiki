@@ -4,7 +4,7 @@ List of fields that importer-solr.py returns and what they mean
 
 **Works in solr**: how many works Solr can detect exist in the database for your importer
 
-**File set id**: whether an id matches something??
+**File set id**: whether an id matches something?? TODO get precise meaning
 
 **Works in collection**: if a work is a member of a collection or not (parent collection field lists which one(s) have members in the importer)
 
