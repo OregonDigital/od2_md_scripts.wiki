@@ -12,6 +12,6 @@ List of fields that importer-solr.py returns and what they mean
 
 **Works are suppressed**: suppressed works haven't been reviewed yet, but are in the OD system.
 
-**Unexpected workflow state**: works aren't suppressed (unreviewed) or reviewed -- something weird is happening. You may not see the work in OD in any area, or they might have been frozen or had some other error during the import
+**Unexpected workflow state**: works aren't suppressed (unreviewed) or reviewed -- something weird is happening. You may not see the work in OD in any area, or it might have been frozen or had some other error during the import. It may jump to public when fixed and appear totally normal while still throwing the error, but under the hood it doesn't have a workflow state. 
 
 **Private visibility**: works are private, not public. If you see "All works have correct visibility" they're all public.
