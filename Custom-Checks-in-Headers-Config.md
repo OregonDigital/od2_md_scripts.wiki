@@ -14,7 +14,7 @@ license:
   - string: http://creativecommons.org/licenses/by-nc-nd/4.0/
     which: all
 ```
-The license is referring to the header I'm checking values for, the string shows what it should be, and the which specifies which values to apply it to (you can assume this will always be all).
+The license is referring to the header I'm checking values for, the string shows what it should be, and the which specifies which values to apply it to (you can assume this will always be all<sup>1</sup>).
 
 2. regex
 
@@ -37,3 +37,5 @@ Checking filenames and assets ensures that the filenames you have in your spread
 3. identifier_file_match
 
 Checking the identifier and file for matches TODO
+
+<sup>1</sup> 'Which' indicates whether the check should be applied to all rows (all), complex-object parent rows, or complex-object child rows (item). This doesn't work as of 3/12/2026, so don't use anything except all.
