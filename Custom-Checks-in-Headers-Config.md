@@ -6,7 +6,7 @@ There's 2 ways to check values under a header, and there's 2 special methods you
 
 1. string
 
-A string check just lets you specify exactly what a value should be for every cell in a column (under a header). For example, if I know that the license for a particular collection will always be "http://creativecommons.org/licenses/by-nc-nd/4.0/", then I can write a check to make sure it's that. 
+A string check lets you specify exactly what a value should be for every cell in a column (under a header). For example, if I know that the license for a particular collection will always be "http://creativecommons.org/licenses/by-nc-nd/4.0/", then I can write a check to make sure it's that. 
 
 Under the license header, I would write this:
 ```yaml
@@ -32,10 +32,30 @@ To check what your regex is doing, you could test it on [regex101](https://regex
 
 1. check_filenames_assets
 
-Checking filenames and assets ensures that the filenames you have in your spreadsheet actually match the file names in the assets folder.
+This checks that filenames in your spreadsheet actually match the file names in your assets folder.
+
+It looks like this:
+
+```yaml
+file:
+  - method: check_filenames_assets
+    args: ['file']
+```
+
+The args value is the spreadsheet header under which you list the file names that should exist in assets.
 
 3. identifier_file_match
 
-Checking the identifier and file for matches TODO
+This checks that the identifier for each work matches the file name. It's matching the identifier column values to the file column values, and you specify whatever file extension you have in the args.
+
+It looks like:
+
+```yaml
+file:
+  - method: identifier_file_match
+    args: ['.tif']
+```
+
+You should replace .tif with whatever your files actually end with. 
 
 <sup>1</sup> 'Which' indicates whether the check should be applied to all rows (all), complex-object parent rows, or complex-object child rows (item). This doesn't work as of 3/12/2026, so don't use anything except all.
