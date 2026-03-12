@@ -1,7 +1,8 @@
 A fix file, just like your headers config file, is specific to a collection. You can write specific fixes using pre-defined methods (which just require the name of the method and a little Regex) to do things like replace all values under a header with a single correct value or replace 'http://...' with 'https://...' in a URI. It will automatically make a backup of the file, just in case your fixes cause some issue. 
 
 To actually set it up,
-1. Create a file named "[headers config]-fixes.yaml" under od2_md_scripts/config. This file MUST be named exactly the same thing as your headers config file, with '-fixes' added before the .yaml extension, or the program won't detect it to use. 
+1. Create a file named "[headers config]-fixes.yaml" under od2_md_scripts/config.
+    - This file MUST be named exactly the same thing as your headers config file, with '-fixes' added before the .yaml extension, or the program won't detect it to use. 
 2. Add yaml fields with each fix you want
 
 Step 2 is actually somewhat complicated, so it's broken down by each fix type below.
@@ -56,7 +57,7 @@ Regex_replace is the most powerful method, and the hardest to use. Regex_replace
 
 We'll give two examples here to show the variety of uses you might have for regex_replace. 
 
-First, in uo-athletics the 'location' field requires a URI from geonames.org. This website always uses 'https://', but our data frequently has 'http://' in the URI without the 's'. To fix this, we want to select just that part of the string to edit, so we use Regex. It looksl ike this in the yaml:
+First, in uo-athletics the 'location' field requires a URI from geonames.org. This data source always uses 'https://', but our data frequently has 'http://' in the URI without the 's'. To fix this, we want to select just that part of the string to edit, so we use Regex. It looks like this in the yaml:
 
 ```yaml
 fixes:
@@ -66,7 +67,7 @@ fixes:
     pattern: '^http://'
     replacement: 'https://'
 ```
-Here we choose the part of the value to replace (we are only taking the 'http://' part) and give the replacement, which is just 'https://'. Notice that the whole link is much more than this, it's something like 'http://sws\.geonames\.org/1234567', but we only care about the start and so we only select that in the pattern. Only values in the pattern will be edited by the replacement. This is why we use Regex -- we want to be able to select the relevant parts and leave other parts, especially those that could be different every time like IDs, alone. 
+Here we choose the part of the value to replace (we are only taking the 'http://' part) and give the replacement, which is just 'https://'. Notice that the whole link is much more than this, it's something like 'http://sws.geonames.org/1234567', but we only care about the start and so we only select that in the pattern. Only values in the pattern will be edited by the replacement. This is why we use Regex -- we want to be able to select the relevant parts and leave other parts, especially those that could be different every time like IDs, alone. 
 
 Another example of regex_replace is if we wanted to append a file extension to the end of a cell. In uo-athletics, the 'file' field should always end in .tif. But the data often is missing the extension. We can use regex_replace to append .tif to the end like so:
 
