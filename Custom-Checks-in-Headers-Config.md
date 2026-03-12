@@ -1,5 +1,3 @@
-⚠️ In progress ⚠️ 
-
 There's 2 ways to check values under a header, and there's 2 special methods you may want to use. 
 
 *Checking values under a header:* 
@@ -59,5 +57,9 @@ file:
 You should replace .tif with whatever your files actually end with. 
 
 Note you can have both special methods under a single 'file:' key.
+
+
+You can write as many checks as you need. In theory, you could fully customize every header with its own check to have 100% coverage of your data and ensure it never has errors. 
+
 
 <sup>1</sup> 'Which' indicates whether the check should be applied to all rows (all), complex-object parent rows, or complex-object child rows (item). This doesn't work as of 3/12/2026, so don't use anything except all.
