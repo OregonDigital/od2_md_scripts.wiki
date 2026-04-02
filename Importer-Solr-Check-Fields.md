@@ -1,5 +1,3 @@
-⚠️ IN PROGRESS ⚠️ 
-
 List of fields that importer-solr.py returns and what they mean
 
 **Works in solr**: how many works Solr can detect exist in the database for your importer
