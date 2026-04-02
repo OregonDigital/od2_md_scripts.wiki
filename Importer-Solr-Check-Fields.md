@@ -1,6 +1,10 @@
 List of fields that importer-solr.py returns and what they mean
 
-**Works in solr**: how many works Solr can detect exist in the database for your importer
+| What is being checked | Details | Solr field |
+|---|---|---|
+| **Works in solr** | how many works Solr can detect exist in the database for your importer | `some_field_ssim` |
+
+
 
 **File set id**: as of the last indexing, no file sets are associated with the work (but they might exist, without being connected)
 
