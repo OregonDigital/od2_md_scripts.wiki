@@ -1,4 +1,4 @@
-There's 2 ways to check values under a header, and there's 2 special methods you may want to use. 
+There's 4 ways to check values under a header.
 
 *Checking values under a header:* 
 
@@ -26,9 +26,7 @@ In this case, '\S*' is a regex part indicating there can be any number of non-wh
 
 To check what your regex is doing, you could test it on [regex101](https://regex101.com/). For a tutorial, you could check [regexone](https://www.regexone.com/).
 
-*Special methods:*
-
-1. check_filenames_assets
+3. check_filenames_assets
 
 This checks that filenames in your spreadsheet actually match the file names in your assets folder.
 
@@ -36,13 +34,12 @@ It looks like this:
 
 ```yaml
 file:
-  - method: check_filenames_assets
-    args: ['file']
+  - check_filenames_assets: ['file']
 ```
 
-The args value is the spreadsheet header under which you list the file names that should exist in assets.
+The value where 'file' is is the spreadsheet header under which you list the file names that should exist in assets.
 
-3. identifier_file_match
+4. identifier_file_match
 
 This checks that the identifier for each work matches the file name. It's matching the identifier column values to the file column values, and you specify whatever file extension you have in the args.
 
@@ -50,8 +47,7 @@ It looks like:
 
 ```yaml
 file:
-  - method: identifier_file_match
-    args: ['.tif']
+  - identifier_file_match: ['.tif']
 ```
 
 You should replace .tif with whatever your files actually end with. 
@@ -60,6 +56,9 @@ Note you can have both special methods under a single 'file:' key.
 
 
 You can write as many checks as you need. In theory, you could fully customize every header with its own check to have 100% coverage of your data and ensure it never has errors. 
+
+5. validate_controlled_vocab
+
 
 
 ***
