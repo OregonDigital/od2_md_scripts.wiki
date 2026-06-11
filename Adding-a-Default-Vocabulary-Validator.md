@@ -26,5 +26,5 @@ If not, you need to write a regex check for a new vocabulary. First, add it to t
 
 Then create a function that matches the name you just wrote in the dictionary. The function should take 1 string input. You should write a regex check to match the expected vocabulary values. If the input doesn't match what you expect, return false. If it does, return true. Preferably follow the formatting conventions used in the rest of the file. 
 
-Once you've written this function, you're done. The program now has the ability to validate a new controlled vocabulary and associate it with various fields. If you want it to do this by default, you'll need to add the check to default.yaml. For more information on how to do this, check out this guide.
+Once you've written this function, you're done. The program now has the ability to validate a new controlled vocabulary and associate it with various fields. If you want it to do this by default, you'll need to add the check to default.yaml. For more information on how to do this, check out [Custom Checks in Headers Config](https://github.com/OregonDigital/od2_md_scripts/wiki/Custom-Checks-in-Headers-Config), but make sure to add the checks to default rather than a specific headers config.
 
