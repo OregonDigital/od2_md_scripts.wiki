@@ -2,7 +2,7 @@ There's 4 ways to check values under a header.
 
 *Checking values under a header:* 
 
-1. string
+**1. string**
 
 A string check lets you specify exactly what a value should be for every cell in a column (under a header). For example, if I know that the license for a particular collection will always be "http://creativecommons.org/licenses/by-nc-nd/4.0/", then I can write a check to make sure it's that. 
 
@@ -14,7 +14,7 @@ license:
 ```
 The license is referring to the header I'm checking values for, the string shows what it should be, and the which specifies which values to apply it to (you can assume this will always be all<sup>1</sup>).
 
-2. regex
+**2. regex**
 
 A regex check lets you check that values for a field that can change have an acceptable format. For example, the identifier might always start with "PH395_UP" followed by some characters. We can do a regex check to make sure the values fit that, even without knowing the specific values in a given identifier. It follows the same format, looking like:
 ```yaml
@@ -26,7 +26,7 @@ In this case, '\S*' is a regex part indicating there can be any number of non-wh
 
 To check what your regex is doing, you could test it on [regex101](https://regex101.com/). For a tutorial, you could check [regexone](https://www.regexone.com/).
 
-3. check_filenames_assets
+**3. check_filenames_assets**
 
 This checks that filenames in your spreadsheet actually match the file names in your assets folder.
 
@@ -39,7 +39,7 @@ file:
 
 The value where 'file' is is the spreadsheet header under which you list the file names that should exist in assets.
 
-4. identifier_file_match
+**4. identifier_file_match**
 
 This checks that the identifier for each work matches the file name. It's matching the identifier column values to the file column values, and you specify whatever file extension you have in the args.
 
@@ -52,14 +52,20 @@ file:
 
 You should replace .tif with whatever your files actually end with. 
 
-Note you can have both special methods under a single 'file:' key.
+**5. validate_controlled_vocab**
 
+This checks values in a field against valid vocabulary formats (according to the MAP) for a given controlled vocabulary. 
+
+It looks like:
+```yaml
+creator:
+  - validate_controlled_vocab: ['creator']
+    which: all
+```
+
+So far there is only validation for creator and subject controlled vocabularies, but more are on the way. You don't have to specify any extra information here besides the column and, optionally, complex or regular works because we check automatically against all MAP vocabularies associated with a controlled vocabulary.
 
 You can write as many checks as you need. In theory, you could fully customize every header with its own check to have 100% coverage of your data and ensure it never has errors. 
-
-5. validate_controlled_vocab
-
-
 
 ***
 
