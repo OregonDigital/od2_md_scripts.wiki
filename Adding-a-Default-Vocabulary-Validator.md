@@ -12,7 +12,7 @@ So it looks like: Properties --> Controlled Vocabulary / Property Category --> V
 
 **1. Add Property Category to validation_mappings.yaml**
 
-Under config/validation_mappings.yaml, add a new key to the field_validators key. It should be named your whatever your Property Category / Controlled Vocabulary is. Under it, use a dashed list (each item starts with '-') to list all possible fields that correspond to the property category. 
+Under config/validation_mappings.yaml, add a new key to the field_validators key. It should be named whatever your Property Category / Controlled Vocabulary is. Under it, use a dashed list (each item starts with '-') to list all possible fields that correspond to the property category. 
 
 **2. Add vocabulary mapping to validation_mappings.yaml**
 
