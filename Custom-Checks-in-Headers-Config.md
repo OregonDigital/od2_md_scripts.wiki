@@ -1,4 +1,4 @@
-There's 4 ways to check values under a header.
+There's 5 ways to check values under a header.
 
 *Checking values under a header:* 
 
