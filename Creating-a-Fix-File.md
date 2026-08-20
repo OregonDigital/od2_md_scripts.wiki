@@ -1,9 +1,11 @@
+## Setting up the file
+
 A fix file, just like your headers config file, is specific to a collection. You can write specific fixes using pre-defined methods (which just require the name of the method and a little Regex) to do things like replace all values under a header with a single correct value or replace 'http://...' with 'https://...' in a URI. It will automatically make a backup of the file, just in case your fixes cause some issue. 
 
 To actually set it up,
 1. Create a file named "[headers config]-fixes.yaml" under od2_md_scripts/config.
     - This file MUST be named exactly the same thing as your headers config file, with '-fixes' added before the .yaml extension, or the program won't detect it to use. 
-2. Add yaml fields with each fix you want
+2. Add yaml fields with each fix you want (scroll to the bottom for a list of valid yaml fields)
 
 Step 2 is actually somewhat complicated, so it's broken down by each fix type below.
 
@@ -109,6 +111,16 @@ fixes:
     column: file
     pattern: '^(.*?)(?<!\.tif)$'
     replacement: '\1.tif'
+    which: item
 ```
 
 You can use these methods to fix most simple issues, and with some creativity they can do quite a lot. Anecdotally, for some of the more annoying uo-athletics fixes they've sped up fixing the metadata by ten times. But they can be a bit annoying to get right, so it's your choice to use this or not!
+
+## Fix Fields
+
+ Field | Description | Possible Values | Examples |
+| ------------- | ------------- | ------------- | ------------- |
+| type | Which fix to apply | `strip`, `enforce_string`, `regex_replace`| N/A |
+| column | Which file to apply the fix to | `[your column name]` | `file`, `location` |
+| pattern| (For regex replace) The regex pattern to select what values to replace | `[your regex pattern]` | `^http://`, `^(.*?)(?<!\.tif)$` |
+| which | Whether to apply the fix to complex objects, non-complex objects, or all (defaults to all) | `item`, `complex`, `all` | N/A |
