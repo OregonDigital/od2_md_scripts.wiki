@@ -67,6 +67,8 @@ So far there is only validation for creator and subject controlled vocabularies,
 
 You can write as many checks as you need. In theory, you could fully customize every header with its own check to have 100% coverage of your data and ensure it never has errors. 
 
+Note as you write checks that most checks split csv values on pipe separators and enumerated headers (e.g. subject_1, subject_2...). This means that for these checks, in particular regex checks, you should not try to include multiple values in your expected value.
+
 ***
 
 <sup>1</sup> 'Which' indicates whether the check should be applied to all rows (all), complex-object parent rows, or complex-object child rows (item).
