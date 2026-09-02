@@ -69,4 +69,4 @@ You can write as many checks as you need. In theory, you could fully customize e
 
 ***
 
-<sup>1</sup> 'Which' indicates whether the check should be applied to all rows (all), complex-object parent rows, or complex-object child rows (item). This doesn't work as of 3/12/2026, so don't use anything except all.
+<sup>1</sup> 'Which' indicates whether the check should be applied to all rows (all), complex-object parent rows, or complex-object child rows (item).
