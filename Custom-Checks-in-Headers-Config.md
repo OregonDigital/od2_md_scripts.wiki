@@ -73,9 +73,9 @@ Note as you write checks that most checks split csv values on pipe separators an
 
 Check / Field | Summary | Possible Values | Details
 --- | --- | --- | ---
-string | Match a specified value exactly | Any string, ex `PH395 UP` | N/A
-regex | Match a specified regex pattern | Any regex, ex `^202[0-9]{1}-\d{2}-\d{2}$` | N/A
-check_filenames_assets | Compare file names in the csv against the files in the assets folder | `['file']`, or whichever column lists file names | Assumes file names are unique per csv
-identifier_file_match | Match the identifier to the filename. Select a file ending to remove from the filename in the match. | `['.tif']`, or any other file ending | N/A
-validate_controlled_vocab | Check that values are valid for a given controlled vocab | `subject`, `creator`, `workType` | N/A
-which | Used under checks to determine what rows to apply the check to | `all`, `complex`, `item` | N/A
+string | Match a specified value exactly | Any string, ex `PH395 UP` | Splits on pipe separators and enumeration
+regex | Match a specified regex pattern | Any regex, ex `^202[0-9]{1}-\d{2}-\d{2}$` | Splits on pipe separators and enumeration
+check_filenames_assets | Compare file names in the csv against the files in the assets folder | `['file']`, or whichever column lists file names | Assumes file names are unique per csv. Splits on pipe separators and enumeration
+identifier_file_match | Match the identifier to the filename. Select a file ending to remove from the filename in the match. | `['.tif']`, or any other file ending | Does not split on pipe separators or enumeration
+validate_controlled_vocab | Check that values are valid for a given controlled vocab | `subject`, `creator`, `workType` | Splits on pipe separators and enumeration
+which | Used under checks to determine what rows to apply the check to | `all`, `complex`, `item` | Splits on pipe separators and enumeration
